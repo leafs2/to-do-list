@@ -24,3 +24,22 @@ python3 -m http.server 8000
 |---|---|---|
 | 念慈 | Leader、前端 | 頁面與互動 |
 | 沛鑫 | 後端 | 資料格式、資料存取 |
+
+## 資料格式（S-111，暫定，待確認）
+
+待辦清單以 JSON 陣列存在 localStorage 的 `todos` key，每筆待辦：
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| `id` | string | 唯一識別碼（`crypto.randomUUID()`） |
+| `text` | string | 待辦內容，已去除前後空白，1～100 字 |
+| `done` | boolean | 是否完成，新增時為 `false` |
+| `createdAt` | number | 建立時間（毫秒時間戳） |
+
+資料存取模組為 `storage.js`（ES module）：`loadTodos()`、`addTodo(text)`、`validateTodoText(text)`、`saveTodos(todos)`。
+
+## 測試
+
+```bash
+node --test
+```
